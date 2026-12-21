@@ -28,7 +28,7 @@ h2{font-size:46px;margin-bottom:16px;display:inline-block;border-bottom:6px soli
 .ctrl button{font:inherit;font-size:14px;font-weight:700;border:2px solid var(--red);background:transparent;color:var(--gold);padding:6px 13px;border-radius:99px;cursor:pointer}
 .ctrl button.on{background:var(--red);color:var(--gold)}
 .ctrl label{font-size:14px;margin-right:12px}
-#map{height:620px;border:4px solid var(--red);border-radius:4px;background:#333}
+#map{height:620px;border:4px solid var(--red);border-radius:4px;background:#111}
 #legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin:10px 0}
 #legend i{display:inline-block;width:14px;height:14px;margin-right:6px;vertical-align:-2px;border:1px solid #888}
 .note{font-size:14px;opacity:.8}
@@ -40,14 +40,27 @@ th,td{padding:8px 10px;text-align:right;border-bottom:1px solid rgba(255,255,255
 th{background:var(--red);color:#fff;font-size:13px}
 ul.s{padding-left:20px;font-size:15px}footer{background:#111;border-top:8px solid var(--gold);padding:28px 0;font-size:14px}
 #err{display:none;background:#000;border-left:8px solid var(--red);padding:12px 16px;margin:12px 0}
-@media(max-width:640px){#map{height:480px}}
+.about-btn{margin-top:22px;font:inherit;font-size:15px;font-weight:700;letter-spacing:.04em;color:var(--gold);background:var(--red);border:2px solid rgba(255,255,255,.35);padding:9px 20px;border-radius:99px;cursor:pointer}
+.about-btn:hover{border-color:#fff}.about-btn span{margin-left:6px}
+#scrim{position:fixed;inset:0;background:rgba(0,0,0,.65);opacity:0;pointer-events:none;transition:opacity .3s;z-index:1999}
+#scrim.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(600px,100%);background:#181818;border-left:6px solid var(--red);transform:translateX(100%);visibility:hidden;transition:transform .35s ease,visibility 0s .35s;overflow-y:auto;z-index:2000;padding:34px 30px 60px}
+.drawer.open{transform:none;visibility:visible;transition:transform .35s ease}
+.drawer .x{position:absolute;top:14px;right:16px;font:inherit;font-size:30px;line-height:1;color:#fff;background:none;border:0;cursor:pointer;padding:4px 10px}
+.drawer h2{font-size:52px;margin-bottom:6px}
+.drawer h3{font-size:30px;margin:30px 0 8px;padding-left:12px;border-left:6px solid var(--red)}
+.drawer p,.drawer li{font-size:16px}.drawer ul{padding-left:20px;margin:8px 0}.drawer li{margin:8px 0}
+.drawer .rq{background:rgba(157,27,52,.22);border-left:6px solid var(--red);padding:14px 18px;font-size:17px;margin:10px 0}
+.drawer .hint{font-size:14px;opacity:.75;margin-top:26px}
+@media(max-width:640px){#map{height:480px}.drawer{padding:30px 20px 60px}}
 </style></head><body>
 <header><div class="wrap">
 <p class="kick">URBAN DATA &amp; INFORMATICS · FALL 2026</p>
 <h1>Now Showing… Nowhere</h1>
 <p class="tag">Mapping Cinema Deserts in New York City</p>
 <p class="lede">Where are the city’s cinema deserts, and do they disproportionately overlap with low-income, Black, Latino and transit-dependent communities?</p>
-<p style="margin-top:22px;opacity:.85">Malika Adrien</p></div></header>
+<p style="margin-top:22px;opacity:.85">Malika Adrien</p>
+<button class="about-btn" id="aboutBtn" aria-haspopup="dialog">About this project<span>+</span></button></div></header>
 
 <section><div class="wrap">
 <h2>Why theaters matter</h2>
@@ -92,7 +105,7 @@ ul.s{padding-left:20px;font-size:15px}footer{background:#111;border-top:8px soli
 <p class="note">Open in 2010 shows a range: the low end treats theaters with unknown closing years as already closed, the high end as still open.</p>
 </div></section>
 
-<section><div class="wrap">
+<section id="care"><div class="wrap">
 <h2>Read with care</h2>
 <ul class="s">
 <li><b>Closing years are missing</b> for 220 closed theaters, so 2010 is a range, not one number.</li>
@@ -112,10 +125,44 @@ ul.s{padding-left:20px;font-size:15px}footer{background:#111;border-top:8px soli
 <li>Tract boundaries: 2020 Census Tracts, NYC Open Data.</li>
 <li>Transit: MTA static GTFS feeds (NYC Subway, NYCT Bus by borough, MTA Bus Company, LIRR, Metro-North), downloaded December 2026.</li>
 <li>Streets: © OpenStreetMap contributors, New York extract from Geofabrik. Routing: R5 (Conveyal) through the r5py library.</li>
-<li>Map: Leaflet; basemap tiles © Esri (World Light Gray Canvas).</li></ul>
+<li>Map: Leaflet; basemap tiles © Esri (World Dark Gray Canvas).</li></ul>
 <p class="note">Full workflow: see the methodology document and the Colab notebook submitted with this project.</p>
 </div></section>
 <footer><div class="wrap">Malika Adrien · Urban Data &amp; Informatics · Fall 2026</div></footer>
+
+<div id="scrim"></div>
+<aside class="drawer" id="about" role="dialog" aria-modal="true" aria-labelledby="aboutTitle" aria-hidden="true">
+<button class="x" id="aboutClose" aria-label="Close">&times;</button>
+<h2 id="aboutTitle">About this project</h2>
+<p class="note">Urban Data &amp; Informatics · Fall 2026 · Malika Adrien</p>
+
+<h3>Why I chose this study</h3>
+<ul>
+<li>I love movie theaters. They are one of the last places where a room full of strangers feels something together, and for a few hours you get transported somewhere else. As cinemas close, we are losing that magic, and I wanted to see where it is already disappearing and who is left without it.</li>
+<li>Planners file theaters under retail, but they work as social infrastructure: they anchor foot traffic, keep evenings active and give neighborhoods an affordable place to gather.</li>
+<li>Closures rarely show up on any map. I wanted to measure access to theaters the way we measure access to other amenities: by distance, by travel time and by who lives nearby.</li>
+<li>Of the 67 open theaters in my data, 36 are in Manhattan. The other four boroughs share the rest.</li>
+</ul>
+
+<h3>The research question</h3>
+<p class="rq">Where are New York City’s cinema deserts, meaning census tracts with no open movie theater within 3 miles or a reasonable transit trip, and do they disproportionately overlap with low-income, Black, Latino and transit-dependent communities? How has that geography changed since 2010, how does travel time by transit change the picture, and how fragile is the remaining access if multiplexes close?</p>
+<p>I tested five hypotheses: who lives in deserts (H1), transit time (H2), outer-borough deserts versus inner-borough attrition (H3), change since 2010 (H4) and multiplex fragility (H5). Results are in “The study in a nutshell.”</p>
+
+<h3>How I looked</h3>
+<ul>
+<li><b>Theaters:</b> Cinema Treasures records for New York City, with opening and closing years, screen counts and locations. 67 theaters are flagged as open now. I counted 8 or more screens as a multiplex.</li>
+<li><b>People:</b> American Community Survey 5-year estimates (2019–2023) by census tract: population, Black and Hispanic or Latino residents, households without a vehicle and median household income.</li>
+<li><b>Study area:</b> 2,243 residential census tracts (2020 boundaries). I removed tracts with no residents, such as parks and airports.</li>
+<li><b>Deserts:</b> I drew a 3-mile circle around every open theater. A tract is served if any part of it touches a circle, and it is a desert if it touches none. The map also shows 1-, 2- and 5-mile versions.</li>
+<li><b>Travel time:</b> I routed from a point inside each tract to every open theater, walking and riding MTA subway, bus, LIRR and Metro-North, leaving on a Friday at 7:00 pm (December 11, 2026), up to 120 minutes. Each tract keeps its fastest trip.</li>
+<li><b>Change since 2010:</b> I rebuilt which theaters were open in 2010 from their opening and closing years. About 220 closed theaters have no closing year, so 2010 is a range with a conservative and a generous version.</li>
+<li><b>Comparisons:</b> I compared medians between served and desert tracts and tested the gaps with Mann-Whitney tests. For travel time, I used Spearman rank correlations.</li>
+</ul>
+
+<h3>Read with care</h3>
+<p>This is exploratory and descriptive. It shows where access is missing and who lives there, not why. Closing years are incomplete, travel time is one Friday-evening scenario, and results depend on where tract lines fall. <a href="#care" id="careLink">See the full list of limitations.</a></p>
+<p class="hint">Press Esc or click outside this panel to close it.</p>
+</aside>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
@@ -132,8 +179,10 @@ const VIEWS={
   {label:'What changed',f:p=>p.new_desert_low?'a':p.new_desert_high?'b':p.desert_now?'c':'s',names:{a:'New desert (even in the conservative case)',b:'New desert (if unknown closures were open in 2010)',c:'Desert in both years',s:'Served'},col:{a:C.red,b:C.gold,c:C.wine,s:C.cream}}]},
  types:{label:'Theater types (3 mi)',opts:[{label:'Who depends on what',f:p=>p.h5_class,names:{both:'Reached by both types',desert:'No open theater within 3 mi',multiplex_dependent:'Multiplex-dependent: lose access if multiplexes close',small_only:'Small-theater-only access'},col:{both:C.cream,desert:C.red,multiplex_dependent:C.wine,small_only:C.gold}}]}};
 let view='access',opt=2,tracts,tl;
-const map=L.map('map',{zoomSnap:.5}).setView([40.71,-73.97],10);
-L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',{attribution:'Tiles © Esri — Esri, DeLorme, NAVTEQ',maxNativeZoom:16,maxZoom:17}).addTo(map);
+const map=L.map('map',{zoomSnap:.5,maxBounds:[[40.30,-74.60],[41.10,-73.30]],maxBoundsViscosity:1});
+map.fitBounds([[40.49,-74.27],[40.92,-73.69]],{padding:[10,10]});   // frame New York City
+map.setMinZoom(map.getZoom()-.5);                                     // allow only a small zoom-out
+L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',{attribution:'Tiles © Esri — Esri, DeLorme, NAVTEQ',maxNativeZoom:16,maxZoom:17}).addTo(map);
 function tip(p){const v=x=>x==null?'n/a':x;return `<b>${p.borough}</b> · tract ${String(p.GEOID).slice(5)}<br>Residents: ${fmt(p.total_population)}<br>Median income: ${p.median_income==null?'n/a':'$'+fmt(p.median_income)}<br>Black ${v(p.pct_black)}% · Latino ${v(p.pct_latino)}%<br>Households without a car: ${v(p.pct_no_vehicle)}%<br>Transit to nearest theater: ${p.transit_min==null?'no trip found':p.transit_min+' min'}`}
 function style(f){const o=VIEWS[view].opts[opt];return{fillColor:o.col[o.f(f.properties)]||'#ccc',fillOpacity:.85,color:'#fff',weight:.3}}
 function draw(){const v=VIEWS[view],o=v.opts[opt];
@@ -145,7 +194,7 @@ document.getElementById('views').onclick=e=>{const b=e.target.closest('button');
 document.getElementById('opts').onclick=e=>{const b=e.target.closest('button');if(!b)return;opt=+b.dataset.o;draw()};
 const j=u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u);return r.json()});
 Promise.all([j('data/tracts.geojson'),j('data/theaters.geojson'),j('data/closed_since_2010.geojson')]).then(([t,th,cl])=>{
- tl=L.geoJSON(t,{style,onEachFeature:(f,l)=>{l.bindTooltip(tip(f.properties),{sticky:true});l.on({mouseover:()=>l.setStyle({weight:2,color:'#222'}),mouseout:()=>l.setStyle({weight:.3,color:'#fff'})})}}).addTo(map);
+ tl=L.geoJSON(t,{style,onEachFeature:(f,l)=>{l.bindTooltip(tip(f.properties),{sticky:true});l.on({mouseover:()=>l.setStyle({weight:2,color:'#fff'}),mouseout:()=>l.setStyle({weight:.3,color:'#fff'})})}}).addTo(map);
  const open=L.geoJSON(th,{pointToLayer:(f,ll)=>L.circleMarker(ll,{radius:f.properties.type=='multiplex'?8:5,fillColor:C.ink,fillOpacity:1,color:'#fff',weight:2}).bindTooltip(`<b>${f.properties.name}</b><br>${f.properties.screens||'?'} screen(s) · ${f.properties.type}<br>${f.properties.address||''}`)}).addTo(map);
  const closed=L.geoJSON(cl,{pointToLayer:(f,ll)=>L.circleMarker(ll,{radius:4,fillColor:'#fff',fillOpacity:.9,color:C.ink,weight:2}).bindTooltip(`<b>${f.properties.name}</b><br>Closed ${f.properties.gone}`)});
  tOpen.onchange=()=>tOpen.checked?open.addTo(map):map.removeLayer(open);
@@ -160,4 +209,14 @@ const bands=[['≤30 min',1343,5447984,16.4,28.4,56.5,84015],['30–45 min',675,
 document.getElementById('t2').innerHTML='<table><tr><th>Transit time</th><th>Tracts</th><th>Residents</th><th>% Black</th><th>% Latino</th><th>% no car</th><th>Median income</th></tr>'+bands.map(r=>`<tr><td>${r[0]}</td><td>${fmt(r[1])}</td><td>${fmt(r[2])}</td><td>${r[3]}</td><td>${r[4]}</td><td>${r[5]}</td><td>$${fmt(r[6])}</td></tr>`).join('')+'</table>';
 const bo=[['Manhattan',304,2,'2–2','44–111',36],['Brooklyn',780,53,'43–53','14–38',13],['Queens',689,86,'30–86','20–51',13],['Bronx',348,46,'36–46','5–39',3],['Staten Island',122,63,'45–59','3–5',2]];
 document.getElementById('t3').innerHTML='<table><tr><th>Borough</th><th>Tracts</th><th>Desert tracts (3 mi)</th><th>% desert</th><th>New since 2010</th><th>Theaters open 2010</th><th>Open now</th></tr>'+bo.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${(r[2]/r[1]*100).toFixed(1)}%</td><td>${r[3]}</td><td>${r[4]}</td><td>${r[5]}</td></tr>`).join('')+'</table>';
+</script>
+<script>
+/* ---- About this project panel ---- */
+(function(){const dr=document.getElementById('about'),sc=document.getElementById('scrim'),btn=document.getElementById('aboutBtn'),cl=document.getElementById('aboutClose');
+ function openA(){dr.classList.add('open');sc.classList.add('open');dr.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';cl.focus()}
+ function closeA(){dr.classList.remove('open');sc.classList.remove('open');dr.setAttribute('aria-hidden','true');document.body.style.overflow='';btn.focus({preventScroll:true})}
+ btn.onclick=openA;cl.onclick=closeA;sc.onclick=closeA;
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dr.classList.contains('open'))closeA()});
+ document.getElementById('careLink').onclick=()=>{dr.classList.remove('open');sc.classList.remove('open');dr.setAttribute('aria-hidden','true');document.body.style.overflow=''};
+})();
 </script></body></html>
