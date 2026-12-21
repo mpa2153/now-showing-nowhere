@@ -125,7 +125,7 @@ ul.s{padding-left:20px;font-size:15px}footer{background:#111;border-top:8px soli
 <li>Tract boundaries: 2020 Census Tracts, NYC Open Data.</li>
 <li>Transit: MTA static GTFS feeds (NYC Subway, NYCT Bus by borough, MTA Bus Company, LIRR, Metro-North), downloaded December 2026.</li>
 <li>Streets: © OpenStreetMap contributors, New York extract from Geofabrik. Routing: R5 (Conveyal) through the r5py library.</li>
-<li>Map: Leaflet; basemap tiles © Esri (World Dark Gray Canvas).</li></ul>
+<li>Map: Leaflet; basemap © OpenStreetMap contributors © CARTO (Dark Matter), with Esri World Dark Gray Canvas as a fallback.</li></ul>
 <p class="note">Full workflow: see the methodology document and the Colab notebook submitted with this project.</p>
 </div></section>
 <footer><div class="wrap">Malika Adrien · Urban Data &amp; Informatics · Fall 2026</div></footer>
@@ -182,7 +182,13 @@ let view='access',opt=2,tracts,tl;
 const map=L.map('map',{zoomSnap:.5,maxBounds:[[40.30,-74.60],[41.10,-73.30]],maxBoundsViscosity:1});
 map.fitBounds([[40.49,-74.27],[40.92,-73.69]],{padding:[10,10]});   // frame New York City
 map.setMinZoom(map.getZoom()-.5);                                     // allow only a small zoom-out
-L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',{attribution:'Tiles © Esri — Esri, DeLorme, NAVTEQ',maxNativeZoom:16,maxZoom:17}).addTo(map);
+/* BASEMAP: paste your free CARTO key between the quotes for the "Dark Matter" map (get one at carto.com/basemaps).
+   Left empty, the page uses Esri's dark gray map instead. */
+const CARTO_KEY='';
+(CARTO_KEY
+ ? L.tileLayer('https://basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png?key='+CARTO_KEY,{attribution:'© OpenStreetMap contributors © CARTO',maxZoom:19})
+ : L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',{attribution:'Tiles © Esri — Esri, DeLorme, NAVTEQ',maxNativeZoom:16,maxZoom:17})
+).addTo(map);
 function tip(p){const v=x=>x==null?'n/a':x;return `<b>${p.borough}</b> · tract ${String(p.GEOID).slice(5)}<br>Residents: ${fmt(p.total_population)}<br>Median income: ${p.median_income==null?'n/a':'$'+fmt(p.median_income)}<br>Black ${v(p.pct_black)}% · Latino ${v(p.pct_latino)}%<br>Households without a car: ${v(p.pct_no_vehicle)}%<br>Transit to nearest theater: ${p.transit_min==null?'no trip found':p.transit_min+' min'}`}
 function style(f){const o=VIEWS[view].opts[opt];return{fillColor:o.col[o.f(f.properties)]||'#ccc',fillOpacity:.85,color:'#fff',weight:.3}}
 function draw(){const v=VIEWS[view],o=v.opts[opt];
