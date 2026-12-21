@@ -1,0 +1,187 @@
+{
+  "tracts": 2243,
+  "residents": 8516202,
+  "open_theaters": 67,
+  "deserts_3mi": {
+    "tracts": 250,
+    "residents": 900818
+  },
+  "by_borough": {
+    "Bronx": {
+      "tracts": 348,
+      "desert_tracts": 46,
+      "new_deserts_low": 36,
+      "new_deserts_high": 46
+    },
+    "Brooklyn": {
+      "tracts": 780,
+      "desert_tracts": 53,
+      "new_deserts_low": 43,
+      "new_deserts_high": 53
+    },
+    "Manhattan": {
+      "tracts": 304,
+      "desert_tracts": 2,
+      "new_deserts_low": 2,
+      "new_deserts_high": 2
+    },
+    "Queens": {
+      "tracts": 689,
+      "desert_tracts": 86,
+      "new_deserts_low": 30,
+      "new_deserts_high": 86
+    },
+    "Staten Island": {
+      "tracts": 122,
+      "desert_tracts": 63,
+      "new_deserts_low": 45,
+      "new_deserts_high": 59
+    }
+  },
+  "h1": {
+    "median_income": {
+      "served_median": 81007.0,
+      "desert_median": 87746.0,
+      "served_mean": 88715.2,
+      "desert_mean": 87236.8,
+      "p_value": 0.12374739570736043
+    },
+    "pct_black": {
+      "served_median": 7.7,
+      "desert_median": 44.4,
+      "served_mean": 20.7,
+      "desert_mean": 47.0,
+      "p_value": 9.99186377751928e-36
+    },
+    "pct_latino": {
+      "served_median": 20.0,
+      "desert_median": 14.8,
+      "served_mean": 27.5,
+      "desert_mean": 22.7,
+      "p_value": 0.00012900739612837548
+    },
+    "pct_no_vehicle": {
+      "served_median": 54.1,
+      "desert_median": 25.2,
+      "served_mean": 50.8,
+      "desert_mean": 30.9,
+      "p_value": 9.196728450487952e-33
+    }
+  },
+  "h2": {
+    "median_min_served": 25.0,
+    "median_min_desert": 50.0,
+    "spearman": {
+      "median_income": -0.19,
+      "pct_black": 0.3,
+      "pct_latino": -0.04,
+      "pct_no_vehicle": -0.51
+    },
+    "bands": [
+      {
+        "transit_band": "\u226430 min",
+        "tracts": 1343,
+        "residents": 5447984,
+        "pct_black": 16.4,
+        "pct_latino": 28.4,
+        "pct_no_vehicle": 56.5,
+        "median_income": 84015.0
+      },
+      {
+        "transit_band": "30\u201345 min",
+        "tracts": 675,
+        "residents": 2255086,
+        "pct_black": 31.4,
+        "pct_latino": 27.1,
+        "pct_no_vehicle": 40.4,
+        "median_income": 74219.0
+      },
+      {
+        "transit_band": "45\u201360 min",
+        "tracts": 172,
+        "residents": 604252,
+        "pct_black": 44.2,
+        "pct_latino": 17.3,
+        "pct_no_vehicle": 25.7,
+        "median_income": 97144.0
+      },
+      {
+        "transit_band": "60+ min / no trip",
+        "tracts": 53,
+        "residents": 208880,
+        "pct_black": 42.6,
+        "pct_latino": 19.9,
+        "pct_no_vehicle": 26.3,
+        "median_income": 95082.5
+      }
+    ],
+    "carfree_households_45plus": 79472
+  },
+  "h3_attrition": [
+    {
+      "borough": "Manhattan",
+      "open_2010_min": 44,
+      "open_2010_max": 111,
+      "open_now": 36,
+      "screens_2010_max": 316,
+      "screens_now": 251,
+      "net_change_low": -75,
+      "net_change_high": -8
+    },
+    {
+      "borough": "Brooklyn",
+      "open_2010_min": 14,
+      "open_2010_max": 38,
+      "open_now": 13,
+      "screens_2010_max": 97,
+      "screens_now": 66,
+      "net_change_low": -25,
+      "net_change_high": -1
+    },
+    {
+      "borough": "Queens",
+      "open_2010_min": 20,
+      "open_2010_max": 51,
+      "open_now": 13,
+      "screens_2010_max": 149,
+      "screens_now": 73,
+      "net_change_low": -38,
+      "net_change_high": -7
+    },
+    {
+      "borough": "Bronx",
+      "open_2010_min": 5,
+      "open_2010_max": 39,
+      "open_now": 3,
+      "screens_2010_max": 82,
+      "screens_now": 24,
+      "net_change_low": -36,
+      "net_change_high": -2
+    },
+    {
+      "borough": "Staten Island",
+      "open_2010_min": 3,
+      "open_2010_max": 5,
+      "open_now": 2,
+      "screens_2010_max": 34,
+      "screens_now": 21,
+      "net_change_low": -3,
+      "net_change_high": -1
+    }
+  ],
+  "h4": {
+    "new_deserts_low": 156,
+    "new_deserts_high": 246,
+    "residents_low": 582327,
+    "residents_high": 888134,
+    "deserts_2010_low": 10,
+    "deserts_2010_high": 100,
+    "deserts_now": 250
+  },
+  "h5": {
+    "multiplex_dependent": 455,
+    "small_only": 274,
+    "desert": 250
+  },
+  "closed_unknown_year": 220
+}
