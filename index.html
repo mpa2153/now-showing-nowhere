@@ -112,7 +112,7 @@ ul.s{padding-left:20px;font-size:15px}footer{background:#111;border-top:8px soli
 <li>Tract boundaries: 2020 Census Tracts, NYC Open Data.</li>
 <li>Transit: MTA static GTFS feeds (NYC Subway, NYCT Bus by borough, MTA Bus Company, LIRR, Metro-North), downloaded December 2026.</li>
 <li>Streets: © OpenStreetMap contributors, New York extract from Geofabrik. Routing: R5 (Conveyal) through the r5py library.</li>
-<li>Map: Leaflet; basemap © OpenStreetMap contributors © CARTO.</li></ul>
+<li>Map: Leaflet; basemap tiles © Esri (World Light Gray Canvas).</li></ul>
 <p class="note">Full workflow: see the methodology document and the Colab notebook submitted with this project.</p>
 </div></section>
 <footer><div class="wrap">Malika Adrien · Urban Data &amp; Informatics · Fall 2026</div></footer>
@@ -133,7 +133,7 @@ const VIEWS={
  types:{label:'Theater types (3 mi)',opts:[{label:'Who depends on what',f:p=>p.h5_class,names:{both:'Reached by both types',desert:'No open theater within 3 mi',multiplex_dependent:'Multiplex-dependent: lose access if multiplexes close',small_only:'Small-theater-only access'},col:{both:C.cream,desert:C.red,multiplex_dependent:C.wine,small_only:C.gold}}]}};
 let view='access',opt=2,tracts,tl;
 const map=L.map('map',{zoomSnap:.5}).setView([40.71,-73.97],10);
-L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'© OpenStreetMap contributors © CARTO',maxZoom:17}).addTo(map);
+L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',{attribution:'Tiles © Esri — Esri, DeLorme, NAVTEQ',maxNativeZoom:16,maxZoom:17}).addTo(map);
 function tip(p){const v=x=>x==null?'n/a':x;return `<b>${p.borough}</b> · tract ${String(p.GEOID).slice(5)}<br>Residents: ${fmt(p.total_population)}<br>Median income: ${p.median_income==null?'n/a':'$'+fmt(p.median_income)}<br>Black ${v(p.pct_black)}% · Latino ${v(p.pct_latino)}%<br>Households without a car: ${v(p.pct_no_vehicle)}%<br>Transit to nearest theater: ${p.transit_min==null?'no trip found':p.transit_min+' min'}`}
 function style(f){const o=VIEWS[view].opts[opt];return{fillColor:o.col[o.f(f.properties)]||'#ccc',fillOpacity:.85,color:'#fff',weight:.3}}
 function draw(){const v=VIEWS[view],o=v.opts[opt];
